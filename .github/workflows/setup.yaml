@@ -8,7 +8,6 @@
 # Docs: https://github.com/egovernments/DIGIT-DevOps/blob/master/docs/workflows/setup.md
 name: Build — Setup
 run-name: Build — Setup · ${{ inputs.mode }}
-
 on:
   workflow_dispatch:
     inputs:
@@ -36,14 +35,25 @@ on:
         default: master
         options:
           - master
+          - develop
+          - CCSD-464
+          - CCSD-705
+          - base-docker-upgrade
+          - es-encode
+          - feature/inbox-postgres-store
+          - inbox-fix
+          - inbox-parallel-workflow
+          - inbox-patch
+          - inbox-terminate-state-fix
+          - onboard/code-build
+          - sandbox
       auth_mode:
         description: "Code Build /actions sign-in method (full mode; defaults to your last pick)"
         type: choice
         options:
-          - PAT     # paste a fine-grained token (default)
-          - OAuth   # Sign in with GitHub (via the shared broker Worker)
+          - PAT # paste a fine-grained token (default)
+          - OAuth # Sign in with GitHub (via the shared broker Worker)
         default: PAT
-
 jobs:
   setup:
     uses: egovernments/DIGIT-DevOps/.github/workflows/reusable-setup.yaml@reusable-build-v1
