@@ -41,6 +41,7 @@ on:
           - base-docker-upgrade
           - es-encode
           - feature/inbox-postgres-store
+          - gh-pages
           - inbox-fix
           - inbox-parallel-workflow
           - inbox-patch
